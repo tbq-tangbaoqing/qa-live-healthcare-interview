@@ -1,29 +1,41 @@
 <template>
   <div class="home">
+    <div class="lang-switcher">
+      <span class="lang-label">{{ t('langLabel') }}</span>
+      <a-select
+        :value="locale"
+        style="width: 140px"
+        @change="onLocaleChange"
+      >
+        <a-select-option value="zh-CN">{{ t('langZh') }}</a-select-option>
+        <a-select-option value="en-US">{{ t('langEn') }}</a-select-option>
+      </a-select>
+    </div>
+
     <section class="hero">
       <div class="hero-content">
-        <h1>专业在线医疗问诊平台</h1>
-        <p class="hero-subtitle">连接专业医生与患者,提供便捷、高效的医疗咨询服务</p>
+        <h1>{{ t('heroTitle') }}</h1>
+        <p class="hero-subtitle">{{ t('heroSubtitle') }}</p>
         <div class="hero-features">
           <div class="feature-item">
             <CheckCircleOutlined class="feature-icon" />
-            <span>专业医生团队</span>
+            <span>{{ t('featureDoctors') }}</span>
           </div>
           <div class="feature-item">
             <CheckCircleOutlined class="feature-icon" />
-            <span>实时在线问诊</span>
+            <span>{{ t('featureRealtime') }}</span>
           </div>
           <div class="feature-item">
             <CheckCircleOutlined class="feature-icon" />
-            <span>隐私安全保护</span>
+            <span>{{ t('featurePrivacy') }}</span>
           </div>
         </div>
         <div class="hero-actions">
           <a-button type="primary" size="large" @click="navigateTo('/consultation')">
-            立即问诊
+            {{ t('btnConsult') }}
           </a-button>
           <a-button size="large" @click="navigateTo('/doctors')">
-            查看医生
+            {{ t('btnDoctors') }}
           </a-button>
         </div>
       </div>
@@ -39,7 +51,7 @@
         </div>
         <div class="stat-info">
           <h3>{{ statistics.totalDoctors }}</h3>
-          <p>专业医生</p>
+          <p>{{ t('statDoctors') }}</p>
         </div>
       </div>
       <div class="stat-card">
@@ -48,7 +60,7 @@
         </div>
         <div class="stat-info">
           <h3>{{ statistics.totalQuestions }}</h3>
-          <p>问题总数</p>
+          <p>{{ t('statQuestions') }}</p>
         </div>
       </div>
       <div class="stat-card">
@@ -57,7 +69,7 @@
         </div>
         <div class="stat-info">
           <h3>{{ statistics.activeSessions }}</h3>
-          <p>待响应问题</p>
+          <p>{{ t('statPending') }}</p>
         </div>
       </div>
       <div class="stat-card">
@@ -66,14 +78,14 @@
         </div>
         <div class="stat-info">
           <h3>{{ statistics.totalSessions }}</h3>
-          <p>在线诊室</p>
+          <p>{{ t('statRooms') }}</p>
         </div>
       </div>
     </section>
 
     <section class="active-rooms">
-      <h2>开放诊室</h2>
-      <p class="section-subtitle">以下医生诊室正在开放,欢迎咨询</p>
+      <h2>{{ t('roomsTitle') }}</h2>
+      <p class="section-subtitle">{{ t('roomsSubtitle') }}</p>
       <div class="rooms-grid">
         <div
           v-for="doctor in activeDoctors"
@@ -83,7 +95,7 @@
         >
           <div class="room-header">
             <img :src="doctor.avatar" :alt="doctor.name" class="doctor-avatar" />
-            <a-badge status="processing" text="在线" />
+            <a-badge status="processing" :text="t('online')" />
           </div>
           <div class="room-body">
             <h3>{{ doctor.name }}</h3>
@@ -96,7 +108,7 @@
             </div>
           </div>
           <div class="room-footer">
-            <a-button type="primary" block>进入诊室</a-button>
+            <a-button type="primary" block>{{ t('enterRoom') }}</a-button>
           </div>
         </div>
       </div>
@@ -105,9 +117,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { store } from '../store';
+import { useI18n, setLocale, type LocaleKey } from '../locales';
+import { fetchDoctors } from '../api/doctor';
 import {
   CheckCircleOutlined,
   TeamOutlined,
@@ -117,18 +131,52 @@ import {
 } from '@ant-design/icons-vue';
 
 const router = useRouter();
+const { t, locale } = useI18n();
 
 const statistics = computed(() => store.getStatistics());
 const activeDoctors = computed(() => store.getActiveDoctors());
 
+const onLocaleChange = (value: LocaleKey) => {
+  setLocale(value);
+};
+
 const navigateTo = (path: string) => {
   router.push(path);
 };
+
+onMounted(async () => {
+  try {
+    const doctors = await fetchDoctors();
+    store.setDoctors(doctors);
+  } catch {
+    // keep local fallback when API is unavailable
+  }
+});
 </script>
 
 <style scoped>
 .home {
   padding-top: 64px;
+  position: relative;
+}
+
+.lang-switcher {
+  position: absolute;
+  top: 80px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.lang-label {
+  font-size: 14px;
+  color: #666;
 }
 
 .hero {
@@ -352,6 +400,11 @@ const navigateTo = (path: string) => {
 }
 
 @media (max-width: 768px) {
+  .lang-switcher {
+    top: 72px;
+    right: 12px;
+  }
+
   .hero {
     flex-direction: column;
     padding: 40px 24px;

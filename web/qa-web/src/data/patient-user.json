@@ -1,6 +1,7 @@
 [
   {
     "id": "patient001",
+    "username": "zhaoming",
     "name": "赵明",
     "birthday": "1985-03-15",
     "phone": "138****1234",
@@ -8,6 +9,7 @@
   },
   {
     "id": "patient002",
+    "username": "sunli",
     "name": "孙丽",
     "birthday": "1990-07-22",
     "phone": "139****5678",
@@ -15,6 +17,7 @@
   },
   {
     "id": "patient003",
+    "username": "zhoujie",
     "name": "周杰",
     "birthday": "1978-11-08",
     "phone": "137****9012",
@@ -22,6 +25,7 @@
   },
   {
     "id": "patient004",
+    "username": "wufang",
     "name": "吴芳",
     "birthday": "1995-05-20",
     "phone": "136****3456",
@@ -29,6 +33,7 @@
   },
   {
     "id": "patient005",
+    "username": "zhenghao",
     "name": "郑浩",
     "birthday": "1988-09-12",
     "phone": "135****7890",
