@@ -1,0 +1,37 @@
+{
+  "doc001": {
+    "name": "Dr. Zhang Wei",
+    "title": "Chief Physician",
+    "department": "Cardiology",
+    "experience": "15 years of clinical experience",
+    "specialties": ["Hypertension", "Coronary heart disease", "Arrhythmia"]
+  },
+  "doc002": {
+    "name": "Dr. Li Na",
+    "title": "Associate Chief Physician",
+    "department": "Pediatrics",
+    "experience": "10 years of clinical experience",
+    "specialties": ["Pediatric colds", "Child development", "Vaccination"]
+  },
+  "doc003": {
+    "name": "Dr. Wang Qiang",
+    "title": "Attending Physician",
+    "department": "Orthopedics",
+    "experience": "8 years of clinical experience",
+    "specialties": ["Fractures", "Arthritis", "Sports injuries"]
+  },
+  "doc004": {
+    "name": "Dr. Liu Min",
+    "title": "Chief Physician",
+    "department": "Obstetrics & Gynecology",
+    "experience": "18 years of clinical experience",
+    "specialties": ["Prenatal care", "Gynecological inflammation", "Postpartum recovery"]
+  },
+  "doc005": {
+    "name": "Dr. Chen Jie",
+    "title": "Associate Chief Physician",
+    "department": "Gastroenterology",
+    "experience": "12 years of clinical experience",
+    "specialties": ["Gastritis", "Intestinal diseases", "Liver diseases"]
+  }
+}

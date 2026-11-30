@@ -42,3 +42,9 @@ Doctors.vue 改为请求该 API 并完成联调。
 ```text
 提交特性分支并创建指向 main 的 PR；列出演示视频需要覆盖的验收点。
 ```
+
+## P7. 首页医生卡片随语言切换
+```text
+首页切换到 English 时，开放诊室里的医生姓名/职称/科室/经验/擅长标签也要同步显示英文。
+只改首页：在 web/qa-web/src/locales 增加医生英文字典，按 doctor.id 映射；中文仍用 MySQL/API 原文。
+```

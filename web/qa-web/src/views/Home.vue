@@ -88,7 +88,7 @@
       <p class="section-subtitle">{{ t('roomsSubtitle') }}</p>
       <div class="rooms-grid">
         <div
-          v-for="doctor in activeDoctors"
+          v-for="doctor in localizedActiveDoctors"
           :key="doctor.id"
           class="room-card"
           @click="navigateTo(`/consultation/${doctor.username}`)"
@@ -131,10 +131,15 @@ import {
 } from '@ant-design/icons-vue';
 
 const router = useRouter();
-const { t, locale } = useI18n();
+const { t, locale, localizeDoctor } = useI18n();
 
 const statistics = computed(() => store.getStatistics());
 const activeDoctors = computed(() => store.getActiveDoctors());
+// Depend on locale so doctor cards re-render when language changes
+const localizedActiveDoctors = computed(() => {
+  void locale.value;
+  return activeDoctors.value.map((doctor) => localizeDoctor(doctor));
+});
 
 const onLocaleChange = (value: LocaleKey) => {
   setLocale(value);
