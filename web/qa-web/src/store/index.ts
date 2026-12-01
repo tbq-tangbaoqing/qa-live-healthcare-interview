@@ -18,6 +18,7 @@ export interface Doctor {
 
 export interface Patient {
   id: string;
+  username?: string;
   name: string;
   birthday: string;
   phone: string;
@@ -55,6 +56,14 @@ const state = reactive<State>({
 
 export const store = {
   state,
+
+  setDoctors(doctors: Doctor[]) {
+    state.doctors = doctors;
+  },
+
+  setCurrentPatient(patient: Patient | null) {
+    state.currentPatient = patient;
+  },
 
   loginDoctor(username: string, password: string): Doctor | null {
     const doctor = state.doctors.find(

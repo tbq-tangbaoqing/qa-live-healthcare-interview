@@ -1,0 +1,20 @@
+{
+  "heroTitle": "Professional Online Healthcare Consultation",
+  "heroSubtitle": "Connecting doctors and patients with convenient, efficient medical consultation services",
+  "featureDoctors": "Professional doctor team",
+  "featureRealtime": "Real-time online consultation",
+  "featurePrivacy": "Privacy and security protection",
+  "btnConsult": "Start Consultation",
+  "btnDoctors": "View Doctors",
+  "statDoctors": "Doctors",
+  "statQuestions": "Total Questions",
+  "statPending": "Pending Questions",
+  "statRooms": "Online Rooms",
+  "roomsTitle": "Open Clinics",
+  "roomsSubtitle": "The following doctor rooms are open. Feel free to consult.",
+  "online": "Online",
+  "enterRoom": "Enter Room",
+  "langZh": "中文",
+  "langEn": "English",
+  "langLabel": "Language"
+}
